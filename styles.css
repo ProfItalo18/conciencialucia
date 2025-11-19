@@ -1,0 +1,410 @@
+/*  
+=========================================================
+  PALETA PORTINARI – IDENTIDADE VISUAL GLOBAL
+=========================================================
+*/
+
+:root{
+  --azul-portinari: #3B6EA5;
+  --terra: #C2854B;
+  --areia: #E9CFAE;
+  --verde: #7DA67D;
+  --cinza: #A7B0A3;
+  --preto: #1C1C1C;
+
+  --raio: 14px;
+  --sombra: 0 10px 30px rgba(0,0,0,.4);
+}
+
+
+
+/*  
+=========================================================
+  RESET E BASE TIPOGRÁFICA
+=========================================================
+*/
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background: var(--preto);
+  color: var(--areia);
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+
+
+
+/*  
+=========================================================
+  HEADER
+=========================================================
+*/
+
+.site-header{
+  text-align: center;
+  padding: 25px 10px;
+  background: linear-gradient(90deg, var(--azul-portinari), var(--verde));
+  color: var(--areia);
+  box-shadow: var(--sombra);
+}
+
+.subtitle{
+  margin-top: 5px;
+  font-style: italic;
+  opacity: .9;
+}
+
+
+
+/*  
+=========================================================
+  MENU
+=========================================================
+*/
+
+.menu{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #222;
+  padding: 14px;
+  box-shadow: inset 0 0 12px rgba(0,0,0,.4);
+}
+
+.menu-btn{
+  padding: 12px 20px;
+  background: var(--terra);
+  border: none;
+  border-radius: var(--raio);
+  cursor: pointer;
+  color: #000;
+  font-weight: 700;
+  transition: .3s;
+  box-shadow: 0 6px 14px rgba(0,0,0,.4);
+}
+
+.menu-btn:hover{
+  background: var(--azul-portinari);
+  color: #fff;
+  transform: translateY(-4px);
+}
+
+
+
+/*  
+=========================================================
+  CONTEÚDO PRINCIPAL
+=========================================================
+*/
+
+.content{
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+
+
+/*  
+=========================================================
+  SEÇÕES
+=========================================================
+*/
+
+.section{
+  display: none;
+  background: #1f1f1f;
+  border: 2px solid var(--azul-portinari);
+  padding: 25px;
+  border-radius: var(--raio);
+  margin-bottom: 25px;
+  box-shadow: var(--sombra);
+  animation: fade .4s ease;
+}
+
+.section.show{
+  display: block;
+}
+
+@keyframes fade{
+  from{opacity: 0; transform: translateY(10px);}
+  to{opacity: 1; transform: translateY(0);}
+}
+
+h2{
+  color: var(--terra);
+  margin-bottom: 15px;
+}
+
+
+
+/*  
+=========================================================
+  BOTÕES SECUNDÁRIOS
+=========================================================
+*/
+
+.sub-btn{
+  background: var(--verde);
+  color: #000;
+  border: none;
+  border-radius: var(--raio);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  margin: 5px;
+  transition: .2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,.4);
+}
+
+.sub-btn:hover{
+  background: var(--azul-portinari);
+  color: #fff;
+}
+
+.sub-section{
+  display: none;
+  margin-top: 16px;
+  animation: fade .4s ease;
+}
+
+.sub-section.show{
+  display: block;
+}
+
+
+
+/*  
+=========================================================
+  GALERIA DE ARTE
+=========================================================
+*/
+
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gallery img{
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform .3s;
+}
+
+.gallery img:hover{
+  transform: scale(1.04);
+}
+
+
+
+/*  
+=========================================================
+  QUIZ — VISUAL INOVADOR (botões SIM/NÃO incluídos)
+=========================================================
+*/
+
+/* Container */
+#quiz-container{
+  display: grid;
+  gap: 25px;
+  margin-top: 25px;
+  padding: 10px;
+}
+
+/* Cartões das perguntas */
+.quiz-card{
+  background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
+  border: 1px solid rgba(59, 110, 165, 0.4);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  position: relative;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+.quiz-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(0,0,0,0.55);
+}
+
+/* Faixa animada */
+.quiz-card::before{
+  content: "";
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+  background: linear-gradient(90deg, var(--azul-portinari), var(--terra), var(--verde));
+  animation: flow 4s infinite linear;
+  opacity: .7;
+}
+
+@keyframes flow{
+  0%{transform: translateX(-100%);}
+  100%{transform: translateX(100%);}
+}
+
+/* Pergunta */
+.quiz-q{
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: var(--areia);
+}
+
+
+
+/*  
+=========================================================
+  BOTÕES “SIM / NÃO” — PADRÃO INOVADOR
+=========================================================
+*/
+
+.qa{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Botões 3D gradiente */
+
+.btn{
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--raio);
+  border: 2px solid var(--azul-portinari);
+  background: #1f1f1f;
+  color: var(--areia);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  /* Elegância acadêmica e coerente com o site */
+  transition: background .25s ease, 
+             border-color .25s ease, 
+             transform .25s ease,
+             color .25s ease;
+}
+
+/* Hover padronizado com os botões do site */
+.btn:hover{
+  background: var(--azul-portinari);
+  color: #fff;
+  border-color: var(--terra);
+  transform: translateY(-3px);
+}
+
+/* Botão desativado */
+.btn:disabled{
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+
+
+/*  
+=========================================================
+  FEEDBACK
+=========================================================
+*/
+
+.feedback{
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  animation: fade .4s ease;
+}
+
+.feedback.correct{
+  background: rgba(125, 166, 125, 0.25);
+  color: #9effbc;
+  border-left: 4px solid var(--verde);
+}
+
+.feedback.incorrect{
+  background: rgba(197, 75, 75, 0.25);
+  color: #ffb6b6;
+  border-left: 4px solid #C54B4B;
+}
+
+
+
+/*  
+=========================================================
+  BOTÃO PRINCIPAL
+=========================================================
+*/
+
+.primary{
+  background: linear-gradient(135deg, var(--terra), var(--azul-portinari));
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+  width: 100%;
+  max-width: 280px;
+  margin-top: 20px;
+  transition: .3s;
+}
+
+.primary:hover{
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+}
+
+
+
+/*  
+=========================================================
+  RESULTADO FINAL
+=========================================================
+*/
+
+.quiz-result{
+  background: #222;
+  border-left: 6px solid var(--terra);
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 14px;
+  font-size: 1.2rem;
+  color: var(--areia);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+  animation: fade .5s ease;
+}
+
+
+
+/*  
+=========================================================
+  FOOTER
+=========================================================
+*/
+
+.site-footer{
+  text-align: center;
+  background: var(--azul-portinari);
+  color: #fff;
+  padding: 12px;
+  margin-top: 45px;
+  box-shadow: var(--sombra);
+}
