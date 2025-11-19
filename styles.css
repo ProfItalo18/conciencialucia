@@ -408,3 +408,39 @@ h2{
   margin-top: 45px;
   box-shadow: var(--sombra);
 }
+
+/* Título do vídeo */
+.video-title{
+  margin-top: 25px;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  color: var(--terra);
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Container responsivo do vídeo */
+.video-container{
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+  border: 2px solid var(--azul-portinari);
+  box-shadow: 0 12px 28px rgba(0,0,0,.45);
+  background: #000;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+/* iframe estilizado */
+.video-container iframe{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--raio);
+}
+
